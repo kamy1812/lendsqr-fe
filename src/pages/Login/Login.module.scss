@@ -1,0 +1,119 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  background: $white;
+}
+
+// Left panel - illustration
+.illustration {
+  flex: 0 0 55%;
+  background: $white;
+  @include flex-center;
+  padding: $spacing-2xl;
+
+  @include below-lg {
+    display: none;
+  }
+}
+
+.illustrationContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-2xl;
+  width: 100%;
+  max-width: 500px;
+}
+
+.logo {
+  padding: $spacing-xl 0;
+}
+
+.artwork {
+  @include flex-center;
+  width: 100%;
+}
+
+// Right panel - form
+.formSection {
+  flex: 1;
+  @include flex-center;
+  padding: $spacing-2xl;
+  background: $white;
+
+  @include below-lg {
+    padding: $spacing-xl $spacing-lg;
+  }
+
+  @include xs {
+    padding: $spacing-lg $spacing-md;
+  }
+}
+
+.formContainer {
+  width: 100%;
+  max-width: 400px;
+}
+
+.mobileLogoWrap {
+  display: none;
+  margin-bottom: $spacing-2xl;
+
+  @include below-lg {
+    display: block;
+  }
+}
+
+.header {
+  margin-bottom: $spacing-2xl;
+}
+
+.title {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+  margin-bottom: $spacing-sm;
+  line-height: $line-height-sm;
+}
+
+.subtitle {
+  font-size: $font-size-base;
+  color: $text-muted;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.serverError {
+  font-size: $font-size-sm;
+  color: $status-blacklisted;
+  padding: $spacing-sm $spacing-md;
+  background: $status-blacklisted-bg;
+  border-radius: $border-radius-sm;
+  border-left: 3px solid $status-blacklisted;
+}
+
+.forgotLink {
+  background: none;
+  border: none;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $primary;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  align-self: flex-end;
+  padding: 0;
+  @include focus-ring;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
+}

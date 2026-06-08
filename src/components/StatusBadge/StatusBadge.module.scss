@@ -1,0 +1,43 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: $border-radius-pill;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  &--active {
+    color: $status-active;
+    background-color: $status-active-bg;
+  }
+
+  &--inactive {
+    color: $status-inactive;
+    background-color: $status-inactive-bg;
+  }
+
+  &--pending {
+    color: $status-pending;
+    background-color: $status-pending-bg;
+  }
+
+  &--blacklisted {
+    color: $status-blacklisted;
+    background-color: $status-blacklisted-bg;
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  .badge--active & { background-color: $status-active; }
+  .badge--inactive & { background-color: $status-inactive; }
+  .badge--pending & { background-color: $status-pending; }
+  .badge--blacklisted & { background-color: $status-blacklisted; }
+}

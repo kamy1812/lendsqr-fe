@@ -1,0 +1,121 @@
+.pagination {
+  @include flex(row, space-between, center);
+  flex-wrap: wrap;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-xl;
+  border-top: 1px solid $border-color;
+
+  @include below-md {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-sm;
+    padding: $spacing-md;
+  }
+}
+
+.info {
+  @include flex(row, flex-start, center);
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+}
+
+.itemRange {
+  color: $text-muted;
+  font-size: $font-size-xs;
+}
+
+.pageSizeSelect {
+  height: 28px;
+  padding: 0 24px 0 $spacing-sm;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-sm;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  background-color: rgba($primary, 0.06);
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23213F7D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  @include focus-ring;
+}
+
+.controls {
+  @include flex(row, flex-end, center);
+  gap: $spacing-xs;
+}
+
+.pages {
+  @include flex(row, center, center);
+  gap: 4px;
+}
+
+.pageBtn {
+  @include flex-center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border: none;
+  border-radius: $border-radius-sm;
+  background: none;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($primary, 0.08);
+    color: $primary;
+  }
+
+  &--active {
+    background-color: $primary;
+    color: $white;
+    font-weight: $font-weight-semibold;
+
+    &:hover {
+      background-color: $primary-dark;
+    }
+  }
+}
+
+.navBtn {
+  @include flex-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: $border-radius-sm;
+  background: rgba($text-muted, 0.1);
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include focus-ring;
+
+  &:hover:not(:disabled) {
+    background-color: rgba($primary, 0.1);
+    color: $primary;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  &--arrow {
+    font-size: $font-size-md;
+  }
+}
+
+.ellipsis {
+  @include flex-center;
+  min-width: 28px;
+  height: 28px;
+  font-size: $font-size-sm;
+  color: $text-muted;
+  user-select: none;
+}

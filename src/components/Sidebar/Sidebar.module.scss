@@ -1,0 +1,152 @@
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba($black, 0.4);
+  z-index: $z-sidebar - 1;
+
+  @include below-lg {
+    display: block;
+  }
+}
+
+.sidebar {
+  position: fixed;
+  top: $navbar-height;
+  left: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background: $sidebar-bg;
+  box-shadow: $shadow-sm;
+  z-index: $z-sidebar;
+  overflow-y: auto;
+  @include custom-scrollbar;
+  transition: transform $transition-base;
+
+  @include below-lg {
+    transform: translateX(-100%);
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding-bottom: $spacing-xl;
+}
+
+.orgSwitcher {
+  padding: $spacing-lg $spacing-xl;
+  border-bottom: 1px solid $border-color;
+}
+
+.orgBtn {
+  @include flex(row, flex-start, center);
+  gap: $spacing-sm;
+  width: 100%;
+  background: none;
+  border: none;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-dark;
+  cursor: pointer;
+  padding: $spacing-sm;
+  border-radius: $border-radius-sm;
+  transition: background-color $transition-fast;
+  @include focus-ring;
+
+  span:first-of-type {
+    flex: 1;
+    text-align: left;
+    font-weight: $font-weight-medium;
+  }
+
+  &:hover {
+    background-color: rgba($primary, 0.04);
+  }
+}
+
+.nav {
+  flex: 1;
+  padding: $spacing-sm 0;
+}
+
+.section {
+  margin-bottom: $spacing-sm;
+}
+
+.sectionTitle {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: $spacing-md $spacing-xl $spacing-xs;
+}
+
+.navItem {
+  @include flex(row, flex-start, center);
+  gap: $spacing-md;
+  width: 100%;
+  padding: $spacing-md $spacing-xl;
+  background: none;
+  border: none;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  @include focus-ring;
+
+  &:hover {
+    background-color: rgba($primary, 0.04);
+    color: $text-primary;
+  }
+
+  &--active {
+    background-color: rgba($primary, 0.06) !important;
+    color: $text-primary !important;
+    font-weight: $font-weight-medium !important;
+    border-left-color: $primary !important;
+  }
+
+  &--logout {
+    color: $status-inactive;
+
+    &:hover {
+      background-color: rgba($status-blacklisted, 0.04);
+      color: $status-blacklisted;
+    }
+  }
+}
+
+.navIcon {
+  @include flex-center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.footer {
+  padding: $spacing-xl;
+  border-top: 1px solid $border-color;
+  margin-top: auto;
+}
+
+.version {
+  margin-top: $spacing-sm;
+  font-size: $font-size-xs;
+  color: $text-muted;
+}

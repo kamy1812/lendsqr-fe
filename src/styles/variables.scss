@@ -1,0 +1,98 @@
+// Brand colors
+$primary: #39cdcc;
+$primary-dark: #2fb7b6;
+$secondary: #213f7d;
+$accent: #e9b200;
+
+// Status colors
+$status-active: #39cd62;
+$status-inactive: #545f7d;
+$status-pending: #e9b200;
+$status-blacklisted: #e4033b;
+
+$status-active-bg: rgba(57, 205, 98, 0.06);
+$status-inactive-bg: rgba(84, 95, 125, 0.06);
+$status-pending-bg: rgba(233, 178, 0, 0.06);
+$status-blacklisted-bg: rgba(228, 3, 59, 0.06);
+
+// Neutrals
+$white: #ffffff;
+$black: #000000;
+$body-bg: #ebebeb;
+$sidebar-bg: #ffffff;
+$card-bg: #ffffff;
+
+// Text colors
+$text-primary: #213f7d;
+$text-secondary: #545f7d;
+$text-muted: #8b9bb4;
+$text-dark: #0a0a0a;
+$text-placeholder: #c9ccd4;
+
+// Border
+$border-color: rgba(84, 95, 125, 0.1);
+$border-radius-sm: 4px;
+$border-radius: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+$border-radius-pill: 100px;
+
+// Shadows
+$shadow-sm: 0px 3px 20px rgba(0, 0, 0, 0.04);
+$shadow: 0px 4px 20px rgba(0, 0, 0, 0.08);
+$shadow-lg: 0px 8px 40px rgba(0, 0, 0, 0.12);
+$shadow-card: 3px 5px 20px 2px rgba(0, 0, 0, 0.04);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+
+// Typography
+$font-family: 'Work Sans', sans-serif;
+$font-size-xs: 10px;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-md: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 24px;
+$font-size-2xl: 32px;
+$font-size-3xl: 40px;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-sm: 1.2;
+$line-height-base: 1.5;
+$line-height-lg: 1.75;
+
+// Layout
+$sidebar-width: 283px;
+$navbar-height: 100px;
+$container-max-width: 1440px;
+
+// Breakpoints
+$breakpoint-xs: 320px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-2xl: 1440px;
+
+// Z-index
+$z-dropdown: 100;
+$z-sidebar: 200;
+$z-navbar: 300;
+$z-modal: 400;
+$z-toast: 500;
+
+// Transitions
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;

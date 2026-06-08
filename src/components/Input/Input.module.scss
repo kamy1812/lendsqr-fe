@@ -1,0 +1,106 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.label {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $text-secondary;
+  letter-spacing: 0.01em;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-sm;
+  background: $white;
+  transition: border-color $transition-fast;
+  overflow: hidden;
+
+  &:focus-within {
+    border-color: $primary;
+  }
+
+  &--error {
+    border-color: $status-blacklisted;
+
+    &:focus-within {
+      border-color: $status-blacklisted;
+    }
+  }
+}
+
+.input {
+  flex: 1;
+  height: 50px;
+  padding: 0 $spacing-md;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  color: $text-dark;
+
+  &::placeholder {
+    color: $text-placeholder;
+  }
+}
+
+.leftIcon {
+  @include flex-center;
+  padding-left: $spacing-md;
+  color: $text-muted;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.rightElement {
+  @include flex-center;
+  padding-right: $spacing-md;
+  color: $text-muted;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.passwordToggle {
+  padding: 0 $spacing-md;
+  height: 100%;
+  background: none;
+  border: none;
+  border-left: 1px solid $border-color;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $primary;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: color $transition-fast;
+  min-width: 60px;
+  @include focus-ring;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+.error {
+  font-size: $font-size-xs;
+  color: $status-blacklisted;
+  margin-top: 2px;
+}
+
+.helper {
+  font-size: $font-size-xs;
+  color: $text-muted;
+  margin-top: 2px;
+}

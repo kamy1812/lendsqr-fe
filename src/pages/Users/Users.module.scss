@@ -1,0 +1,253 @@
+.page {
+  animation: fadeIn 0.25s ease;
+}
+
+.pageTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+  margin-bottom: $spacing-lg;
+}
+
+// Stats strip (same cards as dashboard but on users page)
+.statsStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  @include below-lg {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include xs {
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+  }
+}
+
+.statCard {
+  @include card;
+  padding: $spacing-lg $spacing-xl;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.statIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  @include flex-center;
+  svg { width: 20px; height: 20px; }
+}
+
+.statLabel {
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  color: $text-secondary;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: 22px;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+}
+
+// Filter banner
+.filterBanner {
+  @include flex(row, space-between, center);
+  gap: $spacing-md;
+  padding: $spacing-sm $spacing-xl;
+  background: rgba($primary, 0.04);
+  border-bottom: 1px solid rgba($primary, 0.12);
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  flex-wrap: wrap;
+}
+
+.clearFilters {
+  background: none;
+  border: none;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $status-blacklisted;
+  cursor: pointer;
+  @include focus-ring;
+  border-radius: $border-radius-sm;
+  padding: 4px 8px;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background: rgba($status-blacklisted, 0.06);
+  }
+}
+
+// Table card
+.tableCard {
+  @include card;
+  overflow: hidden;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  @include custom-scrollbar;
+
+  &:focus {
+    outline: 2px solid $primary;
+    outline-offset: -2px;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: $font-size-sm;
+
+  thead {
+    tr {
+      border-bottom: 1px solid $border-color;
+    }
+
+    th {
+      padding: $spacing-md $spacing-lg;
+      text-align: left;
+      font-weight: $font-weight-semibold;
+      color: $text-secondary;
+      font-size: $font-size-xs;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      user-select: none;
+      background: $white;
+
+      &:last-child {
+        width: 60px;
+      }
+    }
+  }
+}
+
+.thInner {
+  @include flex(row, flex-start, center);
+  gap: 6px;
+}
+
+.filterBtn {
+  @include flex-center;
+  width: 20px;
+  height: 20px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: $text-muted;
+  cursor: pointer;
+  transition: all $transition-fast;
+  @include focus-ring;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $primary;
+    background: rgba($primary, 0.08);
+  }
+
+  &--active {
+    color: $primary;
+    background: rgba($primary, 0.08);
+  }
+}
+
+.row {
+  border-bottom: 1px solid $border-color;
+  transition: background-color $transition-fast;
+
+  &:hover {
+    background-color: rgba($primary, 0.02);
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.td {
+  padding: $spacing-md $spacing-lg;
+  color: $text-secondary;
+  font-size: $font-size-sm;
+  vertical-align: middle;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tdAction {
+  padding: $spacing-md $spacing-lg;
+  vertical-align: middle;
+  text-align: center;
+}
+
+// Row action menu
+.actionWrapper {
+  position: relative;
+  @include flex-center;
+}
+
+.actionBtn {
+  @include flex-center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($text-muted, 0.1);
+  }
+}
+
+.actionMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $shadow-lg;
+  border: 1px solid $border-color;
+  z-index: $z-dropdown;
+  min-width: 160px;
+  overflow: hidden;
+  animation: fadeIn 0.12s ease;
+}
+
+.actionMenuItem {
+  @include flex(row, flex-start, center);
+  gap: $spacing-sm;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  background: none;
+  border: none;
+  font-family: $font-family;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  cursor: pointer;
+  transition: all $transition-fast;
+  text-align: left;
+  @include focus-ring;
+
+  &:hover {
+    background: rgba($primary, 0.04);
+    color: $text-primary;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}

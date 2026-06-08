@@ -1,0 +1,32 @@
+.container {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding: $spacing-3xl $spacing-xl;
+  text-align: center;
+}
+
+.icon {
+  @include flex-center;
+  width: 64px;
+  height: 64px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.title {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $status-blacklisted;
+}
+
+.description {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  max-width: 320px;
+  line-height: $line-height-base;
+}
